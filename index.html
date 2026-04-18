@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Presentación Académica</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --dark: #0D0D0D;
+    --dark2: #141414;
+    --dark3: #1C1C1C;
+    --surface: #222222;
+    --surface2: #2A2A2A;
+    --text: #F0EDE6;
+    --text-muted: #8C8880;
+    --accent: #C9A84C;
+    --line: rgba(201,168,76,0.18);
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-snap-type: y mandatory;
+    overflow-y: scroll;
+  }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 300;
+    height: 100dvh;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 3rem;
+    background: rgba(13,13,13,0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 0.5px solid var(--line);
+  }
+
+  .nav-brand {
+    font-family: var(--serif);
+    font-size: 1rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-dots {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--surface2);
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 1px solid var(--text-muted);
+  }
+
+  .dot.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    transform: scale(1.3);
+  }
+
+  .nav-counter {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    font-weight: 400;
+  }
+
+  /* SLIDES */
+  .slide {
+    height: 100dvh;
+    width: 100%;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 6rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Decorative lines */
+  .slide::before {
+    content: '';
+    position: absolute;
+    left: 3rem;
+    top: 0; bottom: 0;
+    width: 0.5px;
+    background: linear-gradient(to bottom, transparent, var(--line), transparent);
+  }
+
+  .slide::after {
+    content: '';
+    position: absolute;
+    right: 3rem;
+    top: 0; bottom: 0;
+    width: 0.5px;
+    background: linear-gradient(to bottom, transparent, var(--line), transparent);
+  }
+
+  /* SLIDE 1 — PORTADA */
+  .slide-cover {
+    background: var(--dark);
+    text-align: center;
+    gap: 1.5rem;
+  }
+
+  .cover-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.28em;
+    color: var(--gold);
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .cover-title {
+    font-family: var(--serif);
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 700;
+    line-height: 1.08;
+    max-width: 900px;
+    background: linear-gradient(135deg, #F0EDE6 30%, #C9A84C 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .cover-divider {
+    width: 60px; height: 1px;
+    background: var(--gold);
+    margin: 0 auto;
+  }
+
+  .cover-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    max-width: 600px;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .cover-meta {
+    display: flex;
+    gap: 3rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: center;
+  }
+
+  .meta-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .meta-value {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  /* SLIDE CONTENT */
+  .slide-content {
+    background: var(--dark2);
+    align-items: flex-start;
+    gap: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .slide-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .slide-number {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .slide-title {
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 3.5vw, 3rem);
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--text);
+  }
+
+  .slide-underline {
+    width: 40px; height: 2px;
+    background: var(--gold);
+    margin-top: 0.5rem;
+  }
+
+  .slide-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    width: 100%;
+  }
+
+  .slide-body.single { grid-template-columns: 1fr; }
+  .slide-body.thirds { grid-template-columns: 1fr 1fr 1fr; }
+
+  /* TEXT BLOCKS */
+  .text-block p {
+    font-size: 1rem;
+    line-height: 1.85;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+
+  .text-block p + p { margin-top: 1rem; }
+
+  .text-block strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* QUOTE */
+  .quote-block {
+    border-left: 2px solid var(--gold);
+    padding: 1.2rem 1.5rem;
+    background: var(--surface);
+    border-radius: 0 8px 8px 0;
+  }
+
+  .quote-block p {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: var(--text);
+    font-style: italic;
+  }
+
+  .quote-block cite {
+    display: block;
+    margin-top: 0.8rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    font-style: normal;
+    text-transform: uppercase;
+  }
+
+  /* STAT CARDS */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+    width: 100%;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 0.5px solid var(--line);
+    border-radius: 10px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: border-color 0.3s;
+  }
+
+  .stat-card:hover { border-color: rgba(201,168,76,0.45); }
+
+  .stat-number {
+    font-family: var(--serif);
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .stat-label {
+    margin-top: 0.5rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  /* LIST */
+  .elegant-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .elegant-list li {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    font-size: 0.98rem;
+    line-height: 1.65;
+    color: var(--text-muted);
+  }
+
+  .list-marker {
+    flex-shrink: 0;
+    width: 20px; height: 20px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    color: var(--gold);
+    margin-top: 2px;
+    font-weight: 500;
+  }
+
+  /* IMAGE PLACEHOLDER */
+  .img-frame {
+    background: var(--surface);
+    border: 0.5px solid var(--line);
+    border-radius: 10px;
+    aspect-ratio: 16/9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 1rem;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .img-frame img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    position: absolute;
+    inset: 0;
+    opacity: 0.6;
+  }
+
+  .img-caption {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-align: center;
+    letter-spacing: 0.05em;
+    margin-top: 0.5rem;
+  }
+
+  /* TABLE */
+  .elegant-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+
+  .elegant-table th {
+    text-align: left;
+    padding: 0.75rem 1rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    font-weight: 500;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .elegant-table td {
+    padding: 0.9rem 1rem;
+    color: var(--text-muted);
+    border-bottom: 0.5px solid var(--line);
+    line-height: 1.5;
+  }
+
+  .elegant-table tr:last-child td { border-bottom: none; }
+  .elegant-table tr:hover td { color: var(--text); background: rgba(255,255,255,0.02); }
+
+  /* TIMELINE */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px; top: 8px; bottom: 8px;
+    width: 1px;
+    background: var(--line);
+  }
+
+  .timeline-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding-bottom: 1.5rem;
+    position: relative;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -1.75rem;
+    top: 8px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--dark2);
+  }
+
+  .timeline-year {
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .timeline-event {
+    font-size: 0.95rem;
+    color: var(--text);
+    font-weight: 400;
+  }
+
+  .timeline-desc {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* SLIDE FINAL */
+  .slide-final {
+    background: var(--dark);
+    text-align: center;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .final-icon {
+    width: 60px; height: 60px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+  }
+
+  .final-icon svg { color: var(--gold); }
+
+  .final-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .final-note {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    max-width: 500px;
+  }
+
+  .final-author {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-top: 1rem;
+  }
+
+  /* CORNER LABEL */
+  .corner-label {
+    position: absolute;
+    bottom: 2rem;
+    right: 4rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  /* SECTION DIVIDER SLIDE */
+  .slide-divider {
+    background: var(--dark3);
+    text-align: center;
+    gap: 1rem;
+  }
+
+  .divider-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .divider-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4.5vw, 3.8rem);
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.15;
+  }
+
+  /* ANIMATIONS */
+  .slide { opacity: 0; }
+  .slide.visible { animation: fadeIn 0.7s ease forwards; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .slide { padding: 5rem 1.5rem 3rem; }
+    .slide::before, .slide::after { display: none; }
+    nav { padding: 1rem 1.5rem; }
+    .slide-body { grid-template-columns: 1fr !important; }
+    .stats-row { grid-template-columns: 1fr 1fr; }
+    .cover-meta { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVEGACIÓN -->
+<nav>
+  <span class="nav-brand">Universidad ▸ 2025</span>
+  <div class="nav-dots" id="navDots"></div>
+  <span class="nav-counter" id="navCounter">01 / 07</span>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     SLIDE 1 — PORTADA
+════════════════════════════════════════════ -->
+<section class="slide slide-cover">
+  <span class="cover-tag">Investigación Académica · 2025</span>
+
+  <h1 class="cover-title">Título Principal de tu Presentación</h1>
+
+  <div class="cover-divider"></div>
+
+  <p class="cover-subtitle">
+    Subtítulo o descripción breve del tema que aborda esta presentación de manera clara y precisa.
+  </p>
+
+  <div class="cover-meta">
+    <div class="meta-item">
+      <span class="meta-label">Autor</span>
+      <span class="meta-value">Tu Nombre Completo</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Institución</span>
+      <span class="meta-value">Universidad / Facultad</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Curso</span>
+      <span class="meta-value">Nombre del Curso</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Fecha</span>
+      <span class="meta-value">Abril 2025</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     SLIDE 2 — INTRODUCCIÓN / CONTEXTO
+════════════════════════════════════════════ -->
+<section class="slide slide-content">
+  <div class="slide-header">
+    <span class="slide-number">01 — Introducción</span>
+    <h2 class="slide-title">Contexto y Planteamiento del Problema</h2>
+    <div class="slide-underline"></div>
+  </div>
+
+  <div class="slide-body">
+    <div class="text-block">
+      <p>
+        Aquí va el <strong>contexto principal</strong> de tu investigación. Describe el panorama 
+        general del tema, los antecedentes relevantes y la situación actual que motiva el estudio.
+      </p>
+      <p>
+        Puedes agregar un segundo párrafo con información adicional sobre las causas del problema, 
+        los actores involucrados o la relevancia del tema a nivel nacional e internacional.
+      </p>
+    </div>
+
+    <div class="quote-block">
+      <p>"Aquí puedes incluir una cita relevante de un autor o institución que respalde el marco conceptual de tu investigación."</p>
+      <cite>— Apellido, A. (Año). <em>Título de la obra.</em></cite>
+    </div>
+  </div>
+
+  <span class="corner-label">Introducción</span>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     SLIDE 3 — ESTADÍSTICAS / DATOS
+════════════════════════════════════════════ -->
+<section class="slide slide-content">
+  <div class="slide-header">
+    <span class="slide-number">02 — Datos Relevantes</span>
+    <h2 class="slide-title">Cifras Clave del Estudio</h2>
+    <div class="slide-underline"></div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-number">78%</div>
+      <div class="stat-label">Indicador Principal</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">2.4M</div>
+      <div class="stat-label">Población Afectada</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">12</div>
+      <div class="stat-label">Años de Registro</div>
+    </div>
+  </div>
+
+  <div class="slide-body">
+    <div class="text-block">
+      <p>
+        Interpreta las estadísticas mostradas arriba. Explica su relevancia dentro del contexto 
+        del problema y cómo apoyan la justificación de tu investigación.
+      </p>
+    </div>
+    <div class="text-block">
+      <p>
+        Puedes incluir aquí la <strong>fuente de los datos</strong> y el año de referencia. 
+        Recuerda citar adecuadamente cada estadística con normas APA, IEEE o las que correspondan.
+      </p>
+    </div>
+  </div>
+
+  <span class="corner-label">Marco Referencial</span>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     SLIDE 4 — MARCO TEÓRICO O METODOLOGÍA
+════════════════════════════════════════════ -->
+<section class="slide slide-content">
+  <div class="slide-header">
+    <span class="slide-number">03 — Metodología</span>
+    <h2 class="slide-title">Marco Metodológico</h2>
+    <div class="slide-underline"></div>
+  </div>
+
+  <div class="slide-body">
+    <ul class="elegant-list">
+      <li>
+        <span class="list-marker">1</span>
+        <span><strong style="color:var(--text)">Tipo de investigación:</strong> Describe brevemente si es cuantitativa, cualitativa o mixta, y el alcance (exploratorio, descriptivo, correlacional, explicativo).</span>
+      </li>
+      <li>
+        <span class="list-marker">2</span>
+        <span><strong style="color:var(--text)">Diseño:</strong> Indica si es experimental, cuasi-experimental, no experimental o longitudinal.</span>
+      </li>
+      <li>
+        <span class="list-marker">3</span>
+        <span><strong style="color:var(--text)">Muestra y población:</strong> Describe quiénes participaron, el tamaño de la muestra y el criterio de selección.</span>
+      </li>
+      <li>
+        <span class="list-marker">4</span>
+        <span><strong style="color:var(--text)">Instrumentos:</strong> Menciona los instrumentos utilizados (encuesta, entrevista, análisis documental, etc.).</span>
+      </li>
+      <li>
+        <span class="list-marker">5</span>
+        <span><strong style="color:var(--text)">Análisis:</strong> Explica cómo se procesaron los datos y qué herramientas estadísticas o cualitativos se usaron.</span>
+      </li>
+    </ul>
+
+    <div style="display:flex; flex-direction:column; gap:1rem;">
+      <div class="img-frame" style="aspect-ratio:4/3">
+        <svg width="40" height="40" fill="none" stroke="var(--text-muted)" stroke-width="1.2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        <span>Imagen / Diagrama / Gráfica</span>
+      </div>
+      <p class="img-caption">Fig. 1 — Descripción de la figura o diagrama metodológico</p>
+    </div>
+  </div>
+
+  <span class="corner-label">Metodología</span>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     SLIDE 5 — RESULTADOS (TABLA)
+════════════════════════════════════════════ -->
+<section class="slide slide-content">
+  <div class="slide-header">
+    <span class="slide-number">04 — Resultados</span>
+    <h2 class="slide-title">Hallazgos Principales</h2>
+    <div class="slide-underline"></div>
+  </div>
+
+  <div class="slide-body single">
+    <table class="elegant-table">
+      <thead>
+        <tr>
+          <th>Variable</th>
+          <th>Grupo A</th>
+          <th>Grupo B</th>
+          <th>Diferencia</th>
+          <th>Significancia</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Indicador 1</td>
+          <td>45.3%</td>
+          <td>62.1%</td>
+          <td>+16.8%</td>
+          <td style="color: var(--gold)">p &lt; 0.001</td>
+        </tr>
+        <tr>
+          <td>Indicador 2</td>
+          <td>3.2</td>
+          <td>4.7</td>
+          <td>+1.5</td>
+          <td style="color: var(--gold)">p = 0.032</td>
+        </tr>
+        <tr>
+          <td>Indicador 3</td>
+          <td>88%</td>
+          <td>91%</td>
+          <td>+3%</td>
+          <td style="color: var(--text-muted)">p = 0.21</td>
+        </tr>
+        <tr>
+          <td>Indicador 4</td>
+          <td>1,240</td>
+          <td>1,890</td>
+          <td>+650</td>
+          <td style="color: var(--gold)">p &lt; 0.01</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="text-block" style="margin-top: 1rem;">
+      <p>
+        <strong>Interpretación:</strong> Los resultados muestran diferencias estadísticamente 
+        significativas en los indicadores 1, 2 y 4, lo que sugiere que la variable independiente 
+        tuvo un efecto relevante sobre el grupo experimental.
+      </p>
+    </div>
+  </div>
+
+  <span class="corner-label">Resultados</span>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     SLIDE 6 — LÍNEA DE TIEMPO / CRONOLOGÍA
+════════════════════════════════════════════ -->
+<section class="slide slide-content">
+  <div class="slide-header">
+    <span class="slide-number">05 — Antecedentes</span>
+    <h2 class="slide-title">Cronología del Fenómeno</h2>
+    <div class="slide-underline"></div>
+  </div>
+
+  <div class="slide-body">
+    <div class="timeline">
+      <div class="timeline-item">
+        <span class="timeline-year">1998</span>
+        <span class="timeline-event">Primer hito relevante</span>
+        <span class="timeline-desc">Breve descripción de lo que ocurrió en este período y su impacto en el campo de estudio.</span>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-year">2005</span>
+        <span class="timeline-event">Punto de inflexión</span>
+        <span class="timeline-desc">Cambio significativo en la tendencia o aparición de un nuevo actor, política o tecnología.</span>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-year">2012</span>
+        <span class="timeline-event">Consolidación del enfoque</span>
+        <span class="timeline-desc">Desarrollo de marcos normativos, publicaciones clave o conferencias que definieron el estado del arte.</span>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-year">2019</span>
+        <span class="timeline-event">Crisis o aceleración</span>
+        <span class="timeline-desc">Evento que marcó un antes y un después, generando la urgencia de investigación actual.</span>
+      </div>
+      <div class="timeline-item" style="padding-bottom:0">
+        <span class="timeline-year">2025</span>
+        <span class="timeline-event">Estado actual</span>
+        <span class="timeline-desc">Contexto presente y punto de partida de esta investigación.</span>
+      </div>
+    </div>
+
+    <div class="text-block">
+      <p>
+        Esta línea de tiempo muestra la <strong>evolución histórica del fenómeno</strong> bajo estudio, 
+        permitiendo contextualizar los hallazgos actuales dentro de una perspectiva diacrónica.
+      </p>
+      <p style="margin-top:1.2rem">
+        Los hitos seleccionados fueron elegidos con base en su relevancia dentro de la literatura 
+        especializada y su impacto verificable en las variables del estudio.
+      </p>
+    </div>
+  </div>
+
+  <span class="corner-label">Marco Histórico</span>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     SLIDE 7 — CONCLUSIONES / CIERRE
+════════════════════════════════════════════ -->
+<section class="slide slide-final">
+  <div class="final-icon">
+    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+      <path d="M9 12l2 2 4-4"/>
+      <path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9 9 4.03 9 9z"/>
+    </svg>
+  </div>
+
+  <h2 class="final-title">Conclusiones y<br>Recomendaciones</h2>
+
+  <ul class="elegant-list" style="max-width:600px; text-align:left">
+    <li>
+      <span class="list-marker">✓</span>
+      <span>Primera conclusión principal derivada de los hallazgos del estudio.</span>
+    </li>
+    <li>
+      <span class="list-marker">✓</span>
+      <span>Segunda conclusión que responde directamente al objetivo general de la investigación.</span>
+    </li>
+    <li>
+      <span class="list-marker">✓</span>
+      <span>Recomendación para futuros estudios o para la aplicación práctica de los resultados.</span>
+    </li>
+  </ul>
+
+  <p class="final-note">
+    "Una oración de cierre con impacto que sintetice el aporte de tu investigación al campo de conocimiento."
+  </p>
+
+  <p class="final-author">Tu Nombre · Institución · 2025</p>
+</section>
+
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const navDots = document.getElementById('navDots');
+  const navCounter = document.getElementById('navCounter');
+  const total = slides.length;
+
+  // Crear dots
+  slides.forEach((_, i) => {
+    const dot = document.createElement('button');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.setAttribute('aria-label', `Ir a diapositiva ${i + 1}`);
+    dot.onclick = () => slides[i].scrollIntoView({ behavior: 'smooth' });
+    navDots.appendChild(dot);
+  });
+
+  const dots = document.querySelectorAll('.dot');
+
+  // Observer para animaciones y navegación
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        const idx = [...slides].indexOf(entry.target);
+        dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+        navCounter.textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
+      }
+    });
+  }, { threshold: 0.5 });
+
+  slides.forEach(s => observer.observe(s));
+
+  // Teclado
+  document.addEventListener('keydown', e => {
+    const current = [...slides].findIndex(s => s.classList.contains('visible') && 
+      s.getBoundingClientRect().top >= -50);
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+      const next = [...slides].find(s => s.getBoundingClientRect().top > 50);
+      if (next) next.scrollIntoView({ behavior: 'smooth' });
+    }
+    if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+      const prev = [...slides].reverse().find(s => s.getBoundingClientRect().top < -50);
+      if (prev) prev.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+</script>
+
+</body>
+</html>
